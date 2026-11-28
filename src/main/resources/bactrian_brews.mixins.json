@@ -3,8 +3,12 @@
 	"package": "com.tyton.bactrian_brews.mixin",
 	"compatibilityLevel": "JAVA_17",
 	"mixins": [
-		"NameTagItemMixin",
+		"AnimalEntityMixin",
+		"EntityMixin",
 		"CamelEntityMixin",
+		"NameTagItemMixin"
+	],
+	"client": [
 		"CamelEntityRendererMixin",
 		"CamelEntityModelMixin"
 	],

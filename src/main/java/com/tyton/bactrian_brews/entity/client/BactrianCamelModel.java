@@ -102,8 +102,8 @@ public class BactrianCamelModel<T extends BactrianCamelEntity> extends SinglePar
 
 		this.rightFrontLeg.pitch += MathHelper.lerp(sitProgress, 0.0F, -1.2F);
 		this.leftFrontLeg.pitch += MathHelper.lerp(sitProgress, 0.0F, -1.2F);
-		this.rightHindLeg.pitch += MathHelper.lerp(sitProgress, 0.0F, 1.2F);
-		this.leftHindLeg.pitch += MathHelper.lerp(sitProgress, 0.0F, 1.2F);
+		this.rightHindLeg.pitch += MathHelper.lerp(sitProgress, 0.0F, -1.2F);
+		this.leftHindLeg.pitch += MathHelper.lerp(sitProgress, 0.0F, -1.2F);
 
 		int color = entity.getSkinColor();
 		this.tintRed = ((color >> 16) & 0xFF) / 255.0F;
