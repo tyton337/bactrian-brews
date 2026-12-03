@@ -11,15 +11,15 @@ import net.minecraft.client.gui.screen.ingame.HandledScreens;
 
 public class BactrianBrewsClient implements ClientModInitializer {
 
-	@Override
-	public void onInitializeClient() {
-		EntityModelLayerRegistry.registerModelLayer(ModModelLayers.BACTRIAN_CAMEL,
-				BactrianCamelModel::getTexturedModelData);
-		EntityModelLayerRegistry.registerModelLayer(ModModelLayers.BACTRIAN_CAMEL_SADDLE,
-				BactrianCamelSaddleModel::getTexturedModelData);
-		EntityModelLayerRegistry.registerModelLayer(ModModelLayers.BACTRIAN_CAMEL_CHEST,
-				BactrianCamelChestModel::getTexturedModelData);
-		EntityRendererRegistry.register(ModEntities.BACTRIAN_CAMEL, BactrianCamelRenderer::new);
-		HandledScreens.register(ModScreenHandlers.BACTRIAN_CAMEL_SCREEN_HANDLER, BactrianCamelScreen::new);
-	}
+  @Override
+  public void onInitializeClient() {
+    EntityModelLayerRegistry.registerModelLayer(ModModelLayers.BACTRIAN_CAMEL,
+        BactrianCamelModel::getTexturedModelData);
+    EntityModelLayerRegistry.registerModelLayer(ModModelLayers.BACTRIAN_CAMEL_SADDLE,
+        BactrianCamelSaddleModel::getTexturedModelData);
+    EntityModelLayerRegistry.registerModelLayer(ModModelLayers.BACTRIAN_CAMEL_CHEST,
+        BactrianCamelChestModel::getTexturedModelData);
+    EntityRendererRegistry.register(ModEntities.BACTRIAN_CAMEL, BactrianCamelRenderer::new);
+    HandledScreens.register(ModScreenHandlers.BACTRIAN_CAMEL_SCREEN_HANDLER, BactrianCamelScreen::new);
+  }
 }

@@ -20,7 +20,8 @@ public class BactrianCamelScreenHandler extends ScreenHandler {
   private final SimpleInventory chestDisplayInventory = new SimpleInventory(1);
   private final boolean hasChest;
 
-  public BactrianCamelScreenHandler(int syncId, PlayerInventory playerInventory, Inventory camelInventory, BactrianCamelEntity camelEntity) {
+  public BactrianCamelScreenHandler(int syncId, PlayerInventory playerInventory, Inventory camelInventory,
+                                    BactrianCamelEntity camelEntity) {
     super(ModScreenHandlers.BACTRIAN_CAMEL_SCREEN_HANDLER, syncId);
     this.camelInventory = camelInventory;
     this.camelEntity = camelEntity;
@@ -43,10 +44,12 @@ public class BactrianCamelScreenHandler extends ScreenHandler {
       public boolean canInsert(ItemStack stack) {
         return camelEntity != null && !camelEntity.hasChest() && stack.isOf(Items.CHEST);
       }
+
       @Override
       public boolean canTakeItems(PlayerEntity player) {
         return false;
       }
+
       @Override
       public void markDirty() {
         super.markDirty();

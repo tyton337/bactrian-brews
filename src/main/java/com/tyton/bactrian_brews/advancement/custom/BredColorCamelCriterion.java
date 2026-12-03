@@ -20,7 +20,8 @@ public class BredColorCamelCriterion extends AbstractCriterion<BredColorCamelCri
   }
 
   @Override
-  protected Conditions conditionsFromJson(JsonObject obj, LootContextPredicate playerPredicate, AdvancementEntityPredicateDeserializer predicateDeserializer) {
+  protected Conditions conditionsFromJson(JsonObject obj, LootContextPredicate playerPredicate,
+                                          AdvancementEntityPredicateDeserializer predicateDeserializer) {
     Integer targetColor = obj.has("color") ? Integer.parseInt(JsonHelper.getString(obj, "color"), 16) : null;
     return new Conditions(playerPredicate, targetColor);
   }

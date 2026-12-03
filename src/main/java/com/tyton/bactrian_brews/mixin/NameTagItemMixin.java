@@ -18,7 +18,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class NameTagItemMixin {
 
   @Inject(method = "useOnEntity", at = @At("RETURN"))
-  private void bactrian_brews$onNameTagUsed(ItemStack stack, PlayerEntity user, LivingEntity entity, Hand hand, CallbackInfoReturnable<ActionResult> cir) {
+  private void bactrian_brews$onNameTagUsed(ItemStack stack, PlayerEntity user, LivingEntity entity, Hand hand,
+                                            CallbackInfoReturnable<ActionResult> cir) {
     if (user.getWorld().isClient()) return;
     if (!cir.getReturnValue().isAccepted()) return;
     if (!(entity instanceof BactrianCamelEntity camel)) return;

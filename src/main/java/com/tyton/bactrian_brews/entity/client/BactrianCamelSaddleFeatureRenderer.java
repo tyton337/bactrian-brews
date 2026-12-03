@@ -15,18 +15,23 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
 
 @Environment(EnvType.CLIENT)
-public class BactrianCamelSaddleFeatureRenderer extends FeatureRenderer<BactrianCamelEntity, BactrianCamelModel<BactrianCamelEntity>> {
+public class BactrianCamelSaddleFeatureRenderer extends FeatureRenderer<BactrianCamelEntity,
+    BactrianCamelModel<BactrianCamelEntity>> {
 
-  private static final Identifier SADDLE_LAYER_TEXTURE = new Identifier(BactrianBrews.MOD_ID, "textures/entity/bactrian_camel_saddle.png");
+  private static final Identifier SADDLE_LAYER_TEXTURE = new Identifier(BactrianBrews.MOD_ID, "textures/entity" +
+      "/bactrian_camel_saddle.png");
   private final BactrianCamelSaddleModel<BactrianCamelEntity> saddleModel;
 
-  public BactrianCamelSaddleFeatureRenderer(FeatureRendererContext<BactrianCamelEntity, BactrianCamelModel<BactrianCamelEntity>> context, EntityRendererFactory.Context factoryContext) {
+  public BactrianCamelSaddleFeatureRenderer(FeatureRendererContext<BactrianCamelEntity,
+      BactrianCamelModel<BactrianCamelEntity>> context, EntityRendererFactory.Context factoryContext) {
     super(context);
     this.saddleModel = new BactrianCamelSaddleModel<>(factoryContext.getPart(ModModelLayers.BACTRIAN_CAMEL_SADDLE));
   }
 
   @Override
-  public void render(MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, BactrianCamelEntity entity, float limbAngle, float limbDistance, float tickDelta, float animationProgress, float headYaw, float headPitch) {
+  public void render(MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light,
+                     BactrianCamelEntity entity, float limbAngle, float limbDistance, float tickDelta,
+                     float animationProgress, float headYaw, float headPitch) {
     if (!entity.isSaddled()) {
       return;
     }

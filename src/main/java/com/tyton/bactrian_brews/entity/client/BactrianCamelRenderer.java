@@ -8,7 +8,8 @@ import net.minecraft.client.render.entity.MobEntityRenderer;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
 
-public class BactrianCamelRenderer extends MobEntityRenderer<BactrianCamelEntity, BactrianCamelModel<BactrianCamelEntity>> {
+public class BactrianCamelRenderer extends MobEntityRenderer<BactrianCamelEntity,
+    BactrianCamelModel<BactrianCamelEntity>> {
   private static final Identifier TEXTURE = new Identifier(BactrianBrews.MOD_ID, "textures/entity/bactrian_camel.png");
 
   public BactrianCamelRenderer(EntityRendererFactory.Context context) {
@@ -23,7 +24,8 @@ public class BactrianCamelRenderer extends MobEntityRenderer<BactrianCamelEntity
   }
 
   @Override
-  public void render(BactrianCamelEntity entity, float yaw, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light) {
+  public void render(BactrianCamelEntity entity, float yaw, float tickDelta, MatrixStack matrices,
+                     VertexConsumerProvider vertexConsumers, int light) {
     super.render(entity, yaw, tickDelta, matrices, vertexConsumers, light);
   }
 }

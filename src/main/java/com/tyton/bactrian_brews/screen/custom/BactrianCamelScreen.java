@@ -11,8 +11,10 @@ import net.minecraft.util.Identifier;
 
 public class BactrianCamelScreen extends HandledScreen<BactrianCamelScreenHandler> {
 
-  private static final Identifier TEXTURE_CHEST = new Identifier(BactrianBrews.MOD_ID, "textures/gui/container/camel_inventory.png");
-  private static final Identifier TEXTURE_NO_CHEST = new Identifier(BactrianBrews.MOD_ID, "textures/gui/container/camel_no_inventory.png");
+  private static final Identifier TEXTURE_CHEST = new Identifier(BactrianBrews.MOD_ID, "textures/gui/container" +
+      "/camel_inventory.png");
+  private static final Identifier TEXTURE_NO_CHEST = new Identifier(BactrianBrews.MOD_ID, "textures/gui/container" +
+      "/camel_no_inventory.png");
 
   private final BactrianCamelEntity entity;
   private final Identifier texture;
@@ -59,7 +61,7 @@ public class BactrianCamelScreen extends HandledScreen<BactrianCamelScreenHandle
 
     if (this.entity != null) {
       InventoryScreen.drawEntity(context, i + 141, j + 60, 20,
-          (float)(i + 141) - this.mouseX, (float)(j + 75 - 50) - this.mouseY, this.entity);
+          (float) (i + 141) - this.mouseX, (float) (j + 75 - 50) - this.mouseY, this.entity);
     }
   }
 

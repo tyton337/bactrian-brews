@@ -71,7 +71,9 @@ public class BactrianCamelEntity extends CamelEntity {
   }
 
   @Override
-  public net.minecraft.entity.EntityData initialize(ServerWorldAccess world, LocalDifficulty difficulty, SpawnReason spawnReason, @Nullable EntityData entityData, @Nullable NbtCompound entityNbt) {
+  public net.minecraft.entity.EntityData initialize(ServerWorldAccess world, LocalDifficulty difficulty,
+                                                    SpawnReason spawnReason, @Nullable EntityData entityData,
+                                                    @Nullable NbtCompound entityNbt) {
     this.setSkinColor(CamelColorUtil.getRandomNaturalColor(this.random));
     return super.initialize(world, difficulty, spawnReason, entityData, entityNbt);
   }
@@ -156,7 +158,8 @@ public class BactrianCamelEntity extends CamelEntity {
 
         @Override
         public ScreenHandler createMenu(int syncId, PlayerInventory playerInventory, PlayerEntity player) {
-          return new BactrianCamelScreenHandler(syncId, playerInventory, BactrianCamelEntity.this.items, BactrianCamelEntity.this);
+          return new BactrianCamelScreenHandler(syncId, playerInventory, BactrianCamelEntity.this.items,
+              BactrianCamelEntity.this);
         }
       });
     }
@@ -189,7 +192,7 @@ public class BactrianCamelEntity extends CamelEntity {
       return ActionResult.success(this.getWorld().isClient());
     }
 
-      return super.interactMob(player, hand);
+    return super.interactMob(player, hand);
   }
 
   @Override
@@ -200,12 +203,12 @@ public class BactrianCamelEntity extends CamelEntity {
       if (this.isSitting()) {
         verticalOffset -= 0.65D;
       }
-      float yawRadians = this.getYaw() * ((float)Math.PI / 180F);
+      float yawRadians = this.getYaw() * ((float) Math.PI / 180F);
       float cosYaw = MathHelper.cos(yawRadians);
       float sinYaw = MathHelper.sin(yawRadians);
       double forwardShift = 0.35D;
-      double offsetX = -((double)sinYaw * forwardShift);
-      double offsetZ = (double)cosYaw * forwardShift;
+      double offsetX = -((double) sinYaw * forwardShift);
+      double offsetZ = (double) cosYaw * forwardShift;
       positionUpdater.accept(
           passenger,
           this.getX() + offsetX,
@@ -227,7 +230,7 @@ public class BactrianCamelEntity extends CamelEntity {
         ItemStack itemStack = this.items.getStack(i);
         if (itemStack.isEmpty()) continue;
         NbtCompound nbtCompound = new NbtCompound();
-        nbtCompound.putByte("Slot", (byte)i);
+        nbtCompound.putByte("Slot", (byte) i);
         itemStack.writeNbt(nbtCompound);
         nbtList.add(nbtCompound);
       }
@@ -340,7 +343,8 @@ public class BactrianCamelEntity extends CamelEntity {
     this.setVelocity(lookVec.x * 2.0, 0.25, lookVec.z * 2.0);
     this.velocityDirty = true;
     if (!this.getWorld().isClient()) {
-      this.getWorld().playSound(null, this.getBlockPos(), net.minecraft.sound.SoundEvents.ENTITY_CAMEL_DASH, this.getSoundCategory(), 1.0F, 1.0F);
+      this.getWorld().playSound(null, this.getBlockPos(), net.minecraft.sound.SoundEvents.ENTITY_CAMEL_DASH,
+          this.getSoundCategory(), 1.0F, 1.0F);
     }
   }
 
@@ -350,7 +354,8 @@ public class BactrianCamelEntity extends CamelEntity {
   }
 
   @Override
-  public boolean handleFallDamage(float fallDistance, float damageMultiplier, net.minecraft.entity.damage.DamageSource damageSource) {
+  public boolean handleFallDamage(float fallDistance, float damageMultiplier,
+                                  net.minecraft.entity.damage.DamageSource damageSource) {
     if (fallDistance > 1.0F) {
       this.playSound(net.minecraft.sound.SoundEvents.ENTITY_CAMEL_STEP, 0.4F, 1.0F);
     }
@@ -374,7 +379,7 @@ public class BactrianCamelEntity extends CamelEntity {
 
   @Override
   public double getMountedHeightOffset() {
-    return (double)this.getDimensions(this.getPose()).height * 0.6D;
+    return (double) this.getDimensions(this.getPose()).height * 0.6D;
   }
 
   @Override

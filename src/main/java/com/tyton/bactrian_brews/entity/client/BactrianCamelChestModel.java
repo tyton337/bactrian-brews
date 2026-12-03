@@ -25,16 +25,17 @@ public class BactrianCamelChestModel<T extends BactrianCamelEntity> extends Sing
   public static TexturedModelData getTexturedModelData() {
     ModelData modelData = new ModelData();
     ModelPartData modelPartData = modelData.getRoot();
-    ModelPartData root = modelPartData.addChild("root", ModelPartBuilder.create(), ModelTransform.pivot(0.0F, 24.0F, 0.0F));
+    ModelPartData root = modelPartData.addChild("root", ModelPartBuilder.create(), ModelTransform.pivot(0.0F, 24.0F,
+        0.0F));
     ModelPartData body = root.addChild("body", ModelPartBuilder.create(), ModelTransform.pivot(0.5F, -20.0F, 9.5F));
 
     body.addChild("right_bag", ModelPartBuilder.create().uv(0, 0).mirrored()
             .cuboid(-17.5F, -11.0F, -24.6F, 15.0F, 10.0F, 7.0F, new Dilation(0.0F)).mirrored(false),
-        ModelTransform.of(-10.5F, 0.0F, 0.0F, 0.0F, -(float)(Math.PI / 2), 0.0F));
+        ModelTransform.of(-10.5F, 0.0F, 0.0F, 0.0F, -(float) (Math.PI / 2), 0.0F));
 
     body.addChild("left_bag", ModelPartBuilder.create().uv(0, 0)
             .cuboid(-17.5F, -11.0F, -2.6F, 15.0F, 10.0F, 7.0F, new Dilation(0.0F)),
-        ModelTransform.of(-10.5F, 0.0F, 0.0F, 0.0F, -(float)(Math.PI / 2), 0.0F));
+        ModelTransform.of(-10.5F, 0.0F, 0.0F, 0.0F, -(float) (Math.PI / 2), 0.0F));
 
     return TexturedModelData.of(modelData, 128, 128);
   }
@@ -45,7 +46,8 @@ public class BactrianCamelChestModel<T extends BactrianCamelEntity> extends Sing
   }
 
   @Override
-  public void setAngles(T entity, float limbAngle, float limbDistance, float animationProgress, float headYaw, float headPitch) {
+  public void setAngles(T entity, float limbAngle, float limbDistance, float animationProgress, float headYaw,
+                        float headPitch) {
     this.getPart().traverse().forEach(ModelPart::resetTransform);
 
     float currentTicks = (float) entity.getLastPoseTickDelta();
@@ -58,7 +60,8 @@ public class BactrianCamelChestModel<T extends BactrianCamelEntity> extends Sing
   }
 
   @Override
-  public void render(MatrixStack matrices, VertexConsumer vertexConsumer, int light, int overlay, float red, float green, float blue, float alpha) {
+  public void render(MatrixStack matrices, VertexConsumer vertexConsumer, int light, int overlay, float red,
+                     float green, float blue, float alpha) {
     this.getPart().render(matrices, vertexConsumer, light, overlay, red, green, blue, alpha);
   }
 }

@@ -18,7 +18,8 @@ public class NamedCamelFrederickCriterion extends AbstractCriterion<NamedCamelFr
   }
 
   @Override
-  protected Conditions conditionsFromJson(JsonObject obj, LootContextPredicate playerPredicate, AdvancementEntityPredicateDeserializer predicateDeserializer) {
+  protected Conditions conditionsFromJson(JsonObject obj, LootContextPredicate playerPredicate,
+                                          AdvancementEntityPredicateDeserializer predicateDeserializer) {
     return new Conditions(playerPredicate);
   }
 

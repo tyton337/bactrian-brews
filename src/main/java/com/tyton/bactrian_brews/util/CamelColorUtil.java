@@ -16,19 +16,20 @@ public class CamelColorUtil {
 
   private static final int[] NATURAL_SPAWNS = {WHITE_MOCHA, CHAMOMILE, PUMPKIN_SPICE, TURKISH_COFFEE, HOJICHA};
 
-  private record BlendPair(String id, int colorA, int colorB) {}
+  private record BlendPair(String id, int colorA, int colorB) {
+  }
 
-  private static final BlendPair[] BLEND_PAIRS = new BlendPair[] {
-      new BlendPair("matcha_latte",  WHITE_MOCHA, CHAMOMILE),
-      new BlendPair("rooibos_chai",  WHITE_MOCHA, PUMPKIN_SPICE),
-      new BlendPair("london_fog",    WHITE_MOCHA, TURKISH_COFFEE),
-      new BlendPair("earl_grey",     WHITE_MOCHA, HOJICHA),
-      new BlendPair("masala_chai",   CHAMOMILE, PUMPKIN_SPICE),
-      new BlendPair("darjeeling",    CHAMOMILE, TURKISH_COFFEE),
-      new BlendPair("oolong_gold",   CHAMOMILE, HOJICHA),
-      new BlendPair("cafe_mocha",    PUMPKIN_SPICE, TURKISH_COFFEE),
-      new BlendPair("french_roast",  PUMPKIN_SPICE, HOJICHA),
-      new BlendPair("ristretto",     TURKISH_COFFEE, HOJICHA),
+  private static final BlendPair[] BLEND_PAIRS = new BlendPair[]{
+      new BlendPair("matcha_latte", WHITE_MOCHA, CHAMOMILE),
+      new BlendPair("rooibos_chai", WHITE_MOCHA, PUMPKIN_SPICE),
+      new BlendPair("london_fog", WHITE_MOCHA, TURKISH_COFFEE),
+      new BlendPair("earl_grey", WHITE_MOCHA, HOJICHA),
+      new BlendPair("masala_chai", CHAMOMILE, PUMPKIN_SPICE),
+      new BlendPair("darjeeling", CHAMOMILE, TURKISH_COFFEE),
+      new BlendPair("oolong_gold", CHAMOMILE, HOJICHA),
+      new BlendPair("cafe_mocha", PUMPKIN_SPICE, TURKISH_COFFEE),
+      new BlendPair("french_roast", PUMPKIN_SPICE, HOJICHA),
+      new BlendPair("ristretto", TURKISH_COFFEE, HOJICHA),
   };
 
   public static final ColorAdvancement[] COLOR_ADVANCEMENTS;

@@ -15,20 +15,24 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
 
 @Environment(EnvType.CLIENT)
-public class BactrianCamelChestFeatureRenderer extends FeatureRenderer<BactrianCamelEntity, BactrianCamelModel<BactrianCamelEntity>> {
+public class BactrianCamelChestFeatureRenderer extends FeatureRenderer<BactrianCamelEntity,
+    BactrianCamelModel<BactrianCamelEntity>> {
 
   private static final String TEXTURE_PATH = "textures/entity/bactrian_camel_chest";
   private final BactrianCamelChestModel<BactrianCamelEntity> chestModel;
   private String lastDye = null;
   private Identifier texture;
 
-  public BactrianCamelChestFeatureRenderer(FeatureRendererContext<BactrianCamelEntity, BactrianCamelModel<BactrianCamelEntity>> context, EntityRendererFactory.Context factoryContext) {
+  public BactrianCamelChestFeatureRenderer(FeatureRendererContext<BactrianCamelEntity,
+      BactrianCamelModel<BactrianCamelEntity>> context, EntityRendererFactory.Context factoryContext) {
     super(context);
     this.chestModel = new BactrianCamelChestModel<>(factoryContext.getPart(ModModelLayers.BACTRIAN_CAMEL_CHEST));
   }
 
   @Override
-  public void render(MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, BactrianCamelEntity entity, float limbAngle, float limbDistance, float tickDelta, float animationProgress, float headYaw, float headPitch) {
+  public void render(MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light,
+                     BactrianCamelEntity entity, float limbAngle, float limbDistance, float tickDelta,
+                     float animationProgress, float headYaw, float headPitch) {
     if (!entity.hasChest()) {
       return;
     }

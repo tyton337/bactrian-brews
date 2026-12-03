@@ -18,9 +18,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(CamelEntityModel.class)
 public abstract class CamelEntityModelMixin<T extends CamelEntity> extends SinglePartEntityModel<T> {
 
-  @Shadow @Final private ModelPart root;
-  @Shadow @Final private ModelPart[] saddleAndBridle;
-  @Shadow @Final private ModelPart[] reins;
+  @Shadow
+  @Final
+  private ModelPart root;
+  @Shadow
+  @Final
+  private ModelPart[] saddleAndBridle;
+  @Shadow
+  @Final
+  private ModelPart[] reins;
 
   @Unique
   private int bactrian_brews$color = -1;
@@ -38,7 +44,9 @@ public abstract class CamelEntityModelMixin<T extends CamelEntity> extends Singl
   }
 
   @Inject(method = "render", at = @At("HEAD"), cancellable = true)
-  private void bactrian_brews$splitBodyAndEquipment(MatrixStack matrices, VertexConsumer vertices, int light, int overlay, float red, float green, float blue, float alpha, CallbackInfo ci) {
+  private void bactrian_brews$splitBodyAndEquipment(MatrixStack matrices, VertexConsumer vertices, int light,
+                                                    int overlay, float red, float green, float blue, float alpha,
+                                                    CallbackInfo ci) {
     if (this.bactrian_brews$color == -1) {
       return;
     }
@@ -76,7 +84,8 @@ public abstract class CamelEntityModelMixin<T extends CamelEntity> extends Singl
   }
 
   @Unique
-  private void bactrian_brews$renderEquipment(MatrixStack matrices, VertexConsumer vertices, int light, int overlay, float alpha) {
+  private void bactrian_brews$renderEquipment(MatrixStack matrices, VertexConsumer vertices, int light, int overlay,
+                                              float alpha) {
     ModelPart body = this.root.getChild("body");
     ModelPart head = body.getChild("head");
 
